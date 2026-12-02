@@ -61,7 +61,8 @@ function traducirTexto(texto, idiomaOrigen = 'es', idiomaDestino = 'en') {
 
 function obtenerRecetasDesdeSpoonacular(query, dieta = "", cantidad = 5) {
   const queryTraducido = traducirTexto(query);
-  const apiKey = '92a4f016fcea46bfb73cb134375682c0';
+  const apiKey = PropertiesService.getScriptProperties().getProperty('SPOONACULAR_API_KEY');
+  if (!apiKey) throw new Error('Falta SPOONACULAR_API_KEY en las propiedades del script.');
   const baseUrl = 'https://api.spoonacular.com/recipes/complexSearch';
   const url = `${baseUrl}?query=${encodeURIComponent(queryTraducido)}&diet=${encodeURIComponent(dieta)}&number=${cantidad}&apiKey=${apiKey}`;
 
