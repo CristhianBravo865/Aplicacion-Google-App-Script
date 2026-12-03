@@ -176,5 +176,5 @@ function onFormSubmit(e) {
     });
   });
 
-  SpreadsheetApp.getUi().alert("✅ Planificador semanal generado correctamente.");
+  Logger.log("Planificador semanal generado correctamente.");
 }
