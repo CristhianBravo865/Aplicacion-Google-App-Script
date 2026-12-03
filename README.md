@@ -1,59 +1,46 @@
-# 🍽️ Aplicación de Recomendación de Recetas - Google Apps Script
+# Recomendador de recetas con Google Apps Script
 
-Esta aplicación busca mejorar los hábitos alimenticios de las personas con agendas ocupadas, ayudándolas a planificar sus comidas de forma saludable y personalizada. Desarrollada con Google Apps Script, Google Forms, Google Sheets, JavaScript y una API externa (Spoonacular).
+Genera un plan semanal de comidas a partir de las preferencias que una persona envía en un formulario. Está pensado para quienes tienen poco tiempo para planificar qué cocinar y terminan repitiendo comidas poco saludables.
 
-## 📌 Enlaces importantes
+Funciona dentro de Google Workspace, con Google Forms, Google Sheets y Google Apps Script, y consulta recetas en la API de [Spoonacular](https://spoonacular.com/food-api).
 
-- **Formulario de preferencias alimenticias**: [Google Form](https://docs.google.com/forms/d/e/1FAIpQLScHIoLifa7Elg7kWpeGitUR94TncAGwAm9zTIfQhInIcuE8Ww/viewform?usp=sharing)
-- **Hoja de cálculo con dashboard**: [Google Sheet](https://docs.google.com/spreadsheets/d/1wH9HcOlai5Xew3uKMJYGSIOykqBrZdjkIv2qcxaRGhA/edit?usp=sharing)
+## Cómo funciona
 
----
+1. La persona completa un **formulario de Google Forms** con lo que le gusta desayunar, almorzar y cenar, los ingredientes que prefiere y su tipo de dieta.
+2. Al enviarse el formulario, un disparador ejecuta `onFormSubmit` en Apps Script.
+3. Para cada comida de los 7 días, el script elige una de las preferencias, la traduce al inglés con `LanguageApp` y busca recetas en Spoonacular filtrando por la dieta indicada.
+4. Escribe el resultado en la hoja **Dashboard**: día, tipo de comida, receta, ingredientes, preparación, calorías e imagen.
 
-## 🧠 Problemática
+Si la API no devuelve resultados para una preferencia, la celda lo indica para que la persona pruebe con otras opciones.
 
-Muchas personas, debido a sus responsabilidades diarias, no cuentan con el tiempo ni la organización para planificar adecuadamente sus comidas, cayendo en rutinas poco saludables. Además, la falta de ideas sobre qué cocinar puede llevar a una alimentación monótona y deficiente.
+## Tecnologías
 
----
+- Google Apps Script (JavaScript)
+- Google Forms y Google Sheets
+- `LanguageApp` para traducir las preferencias
+- API REST de Spoonacular
 
-## 💡 Solución Propuesta
+## Instalación
 
-La solución consiste en un sistema automatizado que:
+1. Crea un formulario con estas preguntas, en este orden: preferencias de desayuno, preferencias de almuerzo, preferencias de cena, ingredientes preferidos y tipo de dieta.
+2. Vincula el formulario a una hoja de cálculo y abre **Extensiones > Apps Script** desde la hoja.
+3. Copia el contenido de [`Codigo.gs`](Codigo.gs) en el editor.
+4. Consigue una clave gratuita de la API de Spoonacular y guárdala en **Configuración del proyecto > Propiedades del script** con el nombre `SPOONACULAR_API_KEY`. La clave no va en el código.
+5. En **Activadores**, crea uno para `onFormSubmit` con el evento "Al enviar el formulario".
 
-1. **Recoge las preferencias alimenticias** del usuario mediante un formulario.
-2. **Procesa la información** con Google Apps Script y consulta recetas personalizadas usando la API de **Spoonacular**.
-3. **Genera automáticamente un dashboard** en una hoja de cálculo con recomendaciones de platos para cada día de la semana.
+Cada envío del formulario regenera el plan en la hoja Dashboard.
 
-Cada recomendación incluye:
+## Limitaciones
 
-- Nombre del platillo 🍲  
-- Ingredientes y preparación 🧾  
-- Calorías estimadas 🔥  
-- Imagen ilustrativa (si está disponible) 📷
+- El plan gratuito de Spoonacular limita las consultas diarias, y cada plan semanal hace varias.
+- La traducción automática de las preferencias puede afectar la búsqueda cuando se trata de platos locales.
 
-⚠️ *Nota:* el número de consultas está limitado por la versión gratuita de la API.
+## Contexto
 
----
+Proyecto universitario desarrollado en equipo en la Universidad Nacional de San Agustín de Arequipa (UNSA), 2025.
 
-## 🛠️ Tecnologías Utilizadas
+**Autores:** Cristhian Matías Bravo Arredondo y Alexis Humberto Sota Zeballos ([@AlexisSota](https://github.com/AlexisSota))
 
-- Google Forms  
-- Google Sheets  
-- Google Apps Script  
-- JavaScript  
-- Spoonacular API
+### Referencia
 
----
-
-## 📚 Referencias
-
-> Fernandez, M. A., Desroches, S., Marquis, M., & Provencher, V. (2020). *Meal planning as a strategy to support healthy eating*. Nutrition Science en évolution, 17(3), 12-16.
-
----
-
-## 👥 Autores
-
-- **Cristhian Matias Bravo Arredondo**  
-  CUI: 20242323
-
-- **Alexis Humberto Sota Zeballos**  
-  CUI: 20240708
+Fernandez, M. A., Desroches, S., Marquis, M. y Provencher, V. (2020). *Meal planning as a strategy to support healthy eating*. Nutrition Science en évolution, 17(3), 12-16.
